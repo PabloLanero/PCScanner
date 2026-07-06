@@ -9,8 +9,7 @@ class RAM(BaseModel):
     memory: RAMStats = RAMStats()
     swap: SWAPStats = SWAPStats()
     
-    def getData(self) -> dict:
-        
+    def getData(self) -> dict:    
         memory = psutil.virtual_memory()
         # Todos los datos los saca en bytes, asi que lo vamos a cambiar a MB
         mb = (1024*1024)
@@ -32,5 +31,11 @@ class RAM(BaseModel):
     
         # Devolvemos un diccionario, que SÍ es serializable a JSON
         return self.model_dump()
+        """
+        Hay mas datos que me gustaria devolver de la ram (Nombre, ensamblaje, tipo...)
+        pero resulta que python no tiene acceso como tal
+        la unica forma que tendria de poder sacar los datos es con comandos que si pueden leerlos
+        asi que queda en un TODO
+        """
         
             
